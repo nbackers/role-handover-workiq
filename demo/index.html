@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Role Handover</title>
+  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app">
+    <div class="shell" id="shell">
+      <aside class="sidebar">
+        <div class="app-mark"><span class="logo"><i data-i="handoff"></i></span><div><div class="name">Role Handover</div><div class="org">Contoso</div></div></div>
+        <a class="nav-item" data-view="dashboard" href="#dashboard"><i data-i="home"></i><span>Dashboard</span></a>
+        <a class="nav-item" data-view="handovers" href="#dashboard"><i data-i="layers"></i><span>Handovers</span><span class="count" data-count="handovers"></span></a>
+        <div class="nav-label">HO-2026-0142</div>
+        <a class="nav-item" data-view="review" href="#review"><i data-i="shield"></i><span>Privacy review</span><span class="count" data-count="review"></span></a>
+        <a class="nav-item" data-view="manager" href="#manager"><i data-i="checkCircle"></i><span>Manager review</span><span class="count" data-count="manager"></span></a>
+        <a class="nav-item" data-view="successor" href="#successor"><i data-i="handoff"></i><span>Take over</span><span class="count" data-count="successor"></span></a>
+        <div class="nav-label">Admin</div>
+        <a class="nav-item" data-view="playbooks" href="#dashboard"><i data-i="folder"></i><span>Playbooks</span></a>
+        <a class="nav-item" data-view="reports" href="#dashboard"><i data-i="chart"></i><span>Reports</span></a>
+        <div class="nav-label">In the flow of work</div>
+        <a class="nav-item" data-view="cowork" href="#cowork"><i data-i="sparkle"></i><span>Cowork handover</span></a>
+        <a class="nav-item" data-view="pack" href="#pack"><i data-i="doc"></i><span>SharePoint pack</span></a>
+        <div class="spacer"></div>
+        <div class="me" id="me"></div>
+      </aside>
+      <div class="main" id="main"></div>
+    </div>
+    <div id="surface" hidden></div>
+  </div>
+  <div class="mock-note" role="note">Illustrative mock rendered from synthetic fixtures - not a product screenshot</div>
+  <noscript>This demo needs JavaScript. It runs entirely from local files.</noscript>
+  <script src="data.js"></script>
+  <script src="kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

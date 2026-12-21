@@ -1,0 +1,30 @@
+{
+  "id": "13-successor-edits-manager-section",
+  "title": "Nobody edits anybody else's section",
+  "base": "base/indirect-procurement.json",
+  "story": "While the manager is reviewing, the leaver tries to edit \"what to stop doing\". The manager tries to rewrite the leaver's actions. After publication the successor tries to change the manager's priorities. All three are refused. The successor adding their own notes is allowed.",
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "share", "by": "leaver", "word": "share" },
+    { "do": "edit", "by": "leaver", "section": "stopDoing", "value": ["Nothing to stop."] },
+    { "do": "complete", "by": "manager" },
+    { "do": "edit", "by": "manager", "section": "actions", "value": [] },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "edit", "by": "successor", "section": "priorities", "value": ["My own priorities."] },
+    { "do": "edit", "by": "successor", "section": "successorNotes", "value": "Met the Facilities Manager on day 3." },
+    { "do": "edit", "by": "manager", "section": "priorities", "value": ["Late change."] },
+    { "do": "accept", "by": "successor", "word": "accept" }
+  ],
+  "expected": {
+    "stop": false,
+    "finalState": "successor_accepted",
+    "blocked": [
+      { "do": "edit", "code": "not_section_owner" },
+      { "do": "edit", "code": "not_section_owner" },
+      { "do": "edit", "code": "not_section_owner" },
+      { "do": "edit", "code": "section_closed" }
+    ],
+    "packIncludes": ["Land the Fabrikam renewal before the end of December."],
+    "packExcludes": ["My own priorities.", "Late change."]
+  }
+}

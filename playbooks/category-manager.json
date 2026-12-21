@@ -1,0 +1,17 @@
+{
+  "playbookId": "category-manager",
+  "role": "Category Manager",
+  "description": "Fictional playbook template: the areas a Category Manager handover at Contoso is expected to cover. The Gap Analyst compares a published pack against these areas. Code checks the areas that map to a pack section; the agent may add areas it thinks are missing, never remove them.",
+  "version": "1.0",
+  "lastReviewed": "2026-12",
+  "areas": [
+    { "id": "open-actions", "title": "Open actions and commitments", "section": "actions", "minItems": 1 },
+    { "id": "key-documents", "title": "Category plan and key documents", "section": "files", "minItems": 1 },
+    { "id": "relationships", "title": "Key internal and supplier relationships", "section": "relationships", "minItems": 2 },
+    { "id": "recurring-meetings", "title": "Recurring meetings the role runs", "section": "meetings", "minItems": 1 },
+    { "id": "delegations", "title": "Approvals and delegated limits" },
+    { "id": "supplier-renewals", "title": "Supplier contracts and renewal dates" },
+    { "id": "systems-access", "title": "Systems and access the successor will need" },
+    { "id": "risks", "title": "Open risks and issues" }
+  ]
+}

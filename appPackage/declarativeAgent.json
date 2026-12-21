@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.5/schema.json",
+  "version": "v1.5",
+  "name": "Role Handover",
+  "description": "Helps a person who is leaving or changing role capture what they know from their own recent work, review it for privacy, and hand it to their manager and successor. Every item is cited. Nothing is shared until the person types share; nothing is published until the manager types publish.",
+  "instructions": "$[file('instructions.md')]",
+  "capabilities": [
+    { "name": "Email" },
+    { "name": "TeamsMessages" },
+    { "name": "Meetings" },
+    { "name": "OneDriveAndSharePoint" },
+    { "name": "People" }
+  ],
+  "conversation_starters": [
+    {
+      "title": "Start my handover",
+      "text": "Start my handover"
+    },
+    {
+      "title": "Review what will be shared",
+      "text": "Review my handover before I share it"
+    },
+    {
+      "title": "Complete a handover",
+      "text": "Review handover HO-2026-0142"
+    },
+    {
+      "title": "Take over",
+      "text": "Take over"
+    },
+    {
+      "title": "Settings",
+      "text": "Handover settings"
+    }
+  ],
+  "actions": [
+    {
+      "id": "handoverApi",
+      "file": "ai-plugin.json"
+    }
+  ],
+  "behavior_overrides": {
+    "special_instructions": {
+      "discourage_model_knowledge": true
+    }
+  },
+  "disclaimer": {
+    "text": "The handover is drafted from Microsoft 365 content you can already open and may be incomplete or wrong. Check the cited sources. Nothing is shared until you type share."
+  }
+}

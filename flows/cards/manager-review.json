@@ -1,0 +1,63 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Handover ready for your review",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "The leaver reviewed and shared this handover. Fill the gaps, add priorities for the successor and what to stop doing, then publish.",
+      "wrap": true,
+      "isSubtle": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Handover",
+          "value": "${handoverId}"
+        },
+        {
+          "title": "Role",
+          "value": "${role}, ${team}"
+        },
+        {
+          "title": "Leaving date",
+          "value": "${leavingDate}"
+        },
+        {
+          "title": "Items shared",
+          "value": "${itemsShared}"
+        },
+        {
+          "title": "Gaps to fill",
+          "value": "${gapsToFill}"
+        },
+        {
+          "title": "Please complete by",
+          "value": "${dueDate}"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "No handover content is shown in this card.",
+      "wrap": true,
+      "size": "Small",
+      "isSubtle": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open review",
+      "url": "${{HANDOVER_REVIEW_URL}}"
+    }
+  ]
+}

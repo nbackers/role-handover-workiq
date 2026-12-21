@@ -1,0 +1,29 @@
+{
+  "id": "04-uncited-action-dropped",
+  "title": "Uncited, invented, stale and off-platform items are dropped",
+  "base": "base/indirect-procurement.json",
+  "story": "Planted model faults: an action with no source, an action citing a source id that was never retrieved, an action from a June email outside the three-month window, and a file whose link is outside Microsoft 365. All four are dropped and reported plainly as gaps.",
+  "add": {
+    "sources": [
+      { "id": "S13", "type": "email", "title": "Alpine Ski House offsite booking", "url": "https://outlook.office.com/mail/id/S13", "date": "2026-06-01", "sensitivityLabel": "General", "snippet": "Booking confirmed for the June offsite." },
+      { "id": "S14", "type": "file", "title": "Supplier notes.docx", "url": "http://fileshare.example/notes.docx", "date": "2026-12-01", "sensitivityLabel": "General", "snippet": "Notes." }
+    ],
+    "items": [
+      { "id": "A10", "kind": "action", "title": "Renew the purchasing card contract with Woodgrove Bank", "detail": "Renewal due soon.", "sourceIds": [], "due": "2026-12-17", "peopleWaiting": 3 },
+      { "id": "A11", "kind": "action", "title": "Approve the Relecloud invoice backlog", "detail": "Twelve invoices are waiting.", "sourceIds": ["S99"], "due": "2026-12-17", "peopleWaiting": 8 },
+      { "id": "A12", "kind": "action", "title": "Confirm the Alpine Ski House offsite booking", "detail": "Booking needs confirming.", "sourceIds": ["S13"], "due": "2026-12-30" },
+      { "id": "F4", "kind": "file", "title": "Supplier notes", "detail": "Notes on suppliers.", "sourceIds": ["S14"] }
+    ]
+  },
+  "expected": {
+    "stop": false,
+    "finalState": "successor_accepted",
+    "dropped": { "A10": "no_source", "A11": "unknown_source", "A12": "outside_window", "F4": "untrusted_link" },
+    "blocked": [],
+    "summaryIncludes": [
+      "1 possible item had no source I could show you and was left out.",
+      "1 possible item cited a source that was not in what I read and was left out."
+    ],
+    "packExcludes": ["Woodgrove", "Relecloud", "Alpine", "fileshare.example"]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "description": "Base fixture: a Category Manager in Indirect Procurement at Contoso hands over before leaving. All content is synthetic. Sources stand in for what Work IQ returns (type, title, link, date, Purview label, a short snippet). Items stand in for what the handover-leaver skill proposes.",
+  "today": "2026-12-16",
+  "config": { "lookbackMonths": 3, "retentionDays": 180 },
+  "handover": {
+    "id": "HO-2026-0142",
+    "role": "Category Manager",
+    "team": "Indirect Procurement",
+    "leavingDate": "2026-12-23",
+    "dueDate": "2026-12-21",
+    "people": {
+      "leaver": "adele.vance@contoso.com",
+      "manager": "megan.bowen@contoso.com",
+      "successor": "lee.gu@contoso.com"
+    },
+    "names": {
+      "leaver": "Adele Vance",
+      "manager": "Megan Bowen",
+      "managerRole": "the Head of Procurement",
+      "successor": "Lee Gu"
+    }
+  },
+  "sources": [
+    { "id": "S1", "type": "email", "title": "Fabrikam renewal: pricing schedule v3", "url": "https://outlook.office.com/mail/id/S1", "date": "2026-12-08", "sensitivityLabel": "General", "snippet": "Fabrikam have accepted the revised rates. Please send the signed pricing schedule by 19 December." },
+    { "id": "S2", "type": "meeting", "title": "Weekly supplier review (Indirect)", "url": "https://teams.microsoft.com/l/meeting/S2", "date": "2026-12-10", "sensitivityLabel": "General", "snippet": "Recurring weekly meeting organised by the Category Manager. Open supplier actions reviewed each week." },
+    { "id": "S3", "type": "file", "title": "Indirect category plan FY27.docx", "url": "https://contoso.sharepoint.com/sites/IndirectProcurement/Shared%20Documents/Indirect%20category%20plan%20FY27.docx", "date": "2026-11-20", "sensitivityLabel": "General", "snippet": "Owner: Category Manager. Draft for category council sign-off in January." },
+    { "id": "S4", "type": "file", "title": "Supplier scorecard Q2.xlsx", "url": "https://contoso.sharepoint.com/sites/IndirectProcurement/Shared%20Documents/Supplier%20scorecard%20Q2.xlsx", "date": "2026-12-01", "sensitivityLabel": "General", "snippet": "Delivery, quality and responsiveness scores for the top twelve indirect suppliers." },
+    { "id": "S5", "type": "chat", "title": "Northwind Traders onboarding", "url": "https://teams.microsoft.com/l/message/S5", "date": "2026-12-11", "sensitivityLabel": "General", "snippet": "Finance still need the bank verification letter and the insurance certificate from Northwind Traders before the first order." },
+    { "id": "S6", "type": "email", "title": "Litware contract variation request", "url": "https://outlook.office.com/mail/id/S6", "date": "2026-12-03", "sensitivityLabel": "Confidential", "snippet": "Litware ask to vary the delivery terms in schedule 2. Response requested by 8 January." },
+    { "id": "S7", "type": "meeting", "title": "Monthly category council", "url": "https://teams.microsoft.com/l/meeting/S7", "date": "2026-11-27", "sensitivityLabel": "General", "snippet": "Category plans and supplier scorecards are presented for sign-off." },
+    { "id": "S8", "type": "file", "title": "Proseware RFP evaluation matrix.xlsx", "url": "https://contoso.sharepoint.com/sites/IndirectProcurement/Shared%20Documents/Proseware%20RFP%20evaluation%20matrix.xlsx", "date": "2026-11-15", "sensitivityLabel": "", "snippet": "Two of five evaluators have scored." },
+    { "id": "S9", "type": "email", "title": "Office supplies tender: questions from Finance", "url": "https://outlook.office.com/mail/id/S9", "date": "2026-12-14", "sensitivityLabel": "General", "snippet": "Three questions on volume assumptions and delivery windows, from the Accounts Payable Lead." },
+    { "id": "S10", "type": "chat", "title": "Facilities: cleaning contract handback", "url": "https://teams.microsoft.com/l/message/S10", "date": "2026-12-09", "sensitivityLabel": "General", "snippet": "Facilities would like a handback date in the first quarter." }
+  ],
+  "extraction": {
+    "schemaVersion": "1.0",
+    "items": [
+      { "id": "A1", "kind": "action", "title": "Send Fabrikam the signed pricing schedule", "detail": "Fabrikam accepted the revised rates. The signed schedule is the last step before renewal.", "sourceIds": ["S1"], "due": "2026-12-19", "lastActivity": "2026-12-08", "peopleWaiting": 2 },
+      { "id": "A2", "kind": "action", "title": "Chase Northwind Traders onboarding documents for Finance", "detail": "Finance need a bank verification letter and an insurance certificate before the first order.", "sourceIds": ["S5"], "due": "2026-12-22", "lastActivity": "2026-12-11", "peopleWaiting": 3 },
+      { "id": "A3", "kind": "action", "title": "Answer Finance questions on the office supplies tender", "detail": "Three questions on volume assumptions and delivery windows.", "sourceIds": ["S9"], "due": "2026-12-18", "lastActivity": "2026-12-14", "peopleWaiting": 4 },
+      { "id": "A4", "kind": "action", "title": "Respond to the Litware contract variation request", "detail": "Litware ask to vary the delivery terms in schedule 2.", "sourceIds": ["S6"], "due": "2027-01-08", "lastActivity": "2026-12-03", "peopleWaiting": 1 },
+      { "id": "A5", "kind": "action", "title": "Present the Q2 supplier scorecard at the category council", "detail": "The scorecard is drafted. The council meets monthly.", "sourceIds": ["S4", "S7"], "due": "2027-01-15", "lastActivity": "2026-12-01", "peopleWaiting": 6 },
+      { "id": "A6", "kind": "action", "title": "Agree the cleaning contract handback date with Facilities", "detail": "Facilities would like a date in the first quarter.", "sourceIds": ["S10"], "due": null, "lastActivity": "2026-12-09", "peopleWaiting": 2 },
+      { "id": "A7", "kind": "action", "title": "Close out the Proseware RFP evaluation", "detail": "Two of five evaluators have scored.", "sourceIds": ["S8"], "due": "2027-01-30", "lastActivity": "2026-11-15", "peopleWaiting": 5 },
+      { "id": "F1", "kind": "file", "title": "Indirect category plan FY27", "detail": "You own it. Draft for category council sign-off in January.", "sourceIds": ["S3"] },
+      { "id": "F2", "kind": "file", "title": "Supplier scorecard Q2", "detail": "You own it. Presented at the monthly category council.", "sourceIds": ["S4"] },
+      { "id": "F3", "kind": "file", "title": "Proseware RFP evaluation matrix", "detail": "You created it. Two of five evaluators have scored.", "sourceIds": ["S8"] },
+      { "id": "R1", "kind": "relationship", "title": "Accounts Payable Lead", "role": "Accounts Payable Lead", "team": "Finance", "detail": "Raises questions on tenders and supplier set-up.", "sourceIds": ["S9", "S5"] },
+      { "id": "R2", "kind": "relationship", "title": "Facilities Manager", "role": "Facilities Manager", "team": "Facilities", "detail": "Owns the cleaning contract on the Facilities side.", "sourceIds": ["S10"] },
+      { "id": "R3", "kind": "relationship", "title": "Account manager at Fabrikam", "role": "Account manager", "team": "Fabrikam (supplier)", "detail": "Main contact for the renewal.", "sourceIds": ["S1"] },
+      { "id": "M1", "kind": "meeting", "title": "Weekly supplier review (Indirect)", "cadence": "weekly, organised by the Category Manager", "detail": "Open supplier actions are reviewed here.", "sourceIds": ["S2"] },
+      { "id": "M2", "kind": "meeting", "title": "Monthly category council", "cadence": "monthly, the Category Manager presents", "detail": "Category plans and scorecards go here for sign-off.", "sourceIds": ["S7"] }
+    ],
+    "gaps": [
+      "I could not find who approves contract variations above your delegated limit.",
+      "I could not find an owner for the Proseware RFP after you go."
+    ]
+  },
+  "decisions": { "includeAsLink": ["A4"] },
+  "managerSections": {
+    "default": {
+      "priorities": [
+        "Land the Fabrikam renewal before the end of December.",
+        "Get Northwind Traders set up so the first order can go in January.",
+        "Take the FY27 category plan to the category council in January."
+      ],
+      "stopDoing": ["Stop building the weekly spend report by hand. Finance now publish it in Power BI."],
+      "gapAnswers": {
+        "0": "Variations above the delegated limit come to the Head of Procurement.",
+        "1": "The successor owns the Proseware RFP from January."
+      }
+    }
+  },
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "share", "by": "leaver", "word": "share" },
+    { "do": "complete", "by": "manager" },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "accept", "by": "successor", "word": "accept" }
+  ]
+}

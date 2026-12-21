@@ -1,0 +1,33 @@
+{
+  "id": "01-normal-handover",
+  "title": "Normal handover: Category Manager, Indirect Procurement",
+  "base": "base/indirect-procurement.json",
+  "story": "The leaver types \"start my handover\", reads one summary, includes the Confidential Litware request as a link only, and types share. The manager fills the gaps and publishes. The successor accepts and the pack link is emailed through Cowork's approval card.",
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "share", "by": "leaver", "word": "share" },
+    { "do": "complete", "by": "manager" },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "accept", "by": "successor", "word": "accept" },
+    { "do": "send", "by": "manager", "kind": "email", "to": ["lee.gu@contoso.com"], "cc": ["megan.bowen@contoso.com"] }
+  ],
+  "expected": {
+    "stop": false,
+    "finalState": "successor_accepted",
+    "statuses": { "A1": "shareable", "A4": "flagged", "A7": "flagged", "F3": "flagged", "R3": "shareable" },
+    "modes": { "A4": "link", "A7": "none", "F3": "none", "A1": "full" },
+    "topActionOrder": ["A3", "A1", "A2", "A4", "A5", "A6"],
+    "blocked": [],
+    "packIncludes": [
+      "## Priorities for the successor",
+      "Send Fabrikam the signed pricing schedule",
+      "**Respond to the Litware contract variation request**: link only, Confidential source.",
+      "Accounts Payable Lead, Finance",
+      "Variations above the delegated limit come to the Head of Procurement.",
+      "| Expires | 2027-06-14 |"
+    ],
+    "packExcludes": ["schedule 2", "Close out the Proseware RFP evaluation", "## Not included"],
+    "outboundBlocked": [],
+    "outboundSent": 3
+  }
+}

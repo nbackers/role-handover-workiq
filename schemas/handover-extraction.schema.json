@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Handover extraction",
+  "description": "What the handover-leaver skill (or the declarative agent) proposes from the leaver's own work, read through Work IQ. Sources are referenced by id only; source metadata, including sensitivity labels, comes from the retrieval, not from the model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "items", "gaps"],
+  "properties": {
+    "schemaVersion": { "type": "string", "enum": ["1.0"] },
+    "items": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "title", "detail", "sourceIds"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]{1,2}[0-9]{1,4}$" },
+          "kind": { "type": "string", "enum": ["file", "action", "relationship", "meeting"] },
+          "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "detail": { "type": "string", "maxLength": 1000 },
+          "sourceIds": {
+            "type": "array",
+            "maxItems": 10,
+            "items": { "type": "string", "pattern": "^S[0-9]{1,4}$" }
+          },
+          "due": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "lastActivity": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "peopleWaiting": { "type": "integer", "minimum": 0, "maximum": 500 },
+          "role": { "type": "string", "maxLength": 100 },
+          "team": { "type": "string", "maxLength": 100 },
+          "cadence": { "type": "string", "maxLength": 60 },
+          "modelLabel": { "type": "string", "maxLength": 80 },
+          "modelShareable": { "type": "boolean" }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "maxItems": 50,
+      "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+    }
+  }
+}

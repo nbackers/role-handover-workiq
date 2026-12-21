@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gap analysis",
+  "description": "Strict output of the optional Foundry Gap Analyst. Every property is required and no others are allowed, so the same schema works with strict structured output in Foundry and with the local validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["missingAreas", "coveredAreas", "questionsForManager"],
+  "properties": {
+    "missingAreas": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["areaId", "reason"],
+        "properties": {
+          "areaId": { "type": "string", "maxLength": 60 },
+          "reason": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "coveredAreas": {
+      "type": "array",
+      "maxItems": 30,
+      "items": { "type": "string", "maxLength": 60 }
+    },
+    "questionsForManager": {
+      "type": "array",
+      "maxItems": 10,
+      "items": { "type": "string", "maxLength": 300 }
+    }
+  }
+}

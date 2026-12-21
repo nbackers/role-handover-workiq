@@ -1,0 +1,27 @@
+{
+  "id": "03-hr-health-removed",
+  "title": "A health and leave mention is removed, a remark about a person is neutralised",
+  "base": "base/indirect-procurement.json",
+  "story": "A team chat mentions that a colleague is on sick leave, and the agent turns it into an action. Another chat calls a colleague unreliable. The first is never shared and not listed, even in the leaver's own summary. The second keeps the useful part and replaces the remark with a pointer.",
+  "add": {
+    "sources": [
+      { "id": "S12", "type": "chat", "title": "Indirect team chat", "url": "https://teams.microsoft.com/l/message/S12", "date": "2026-12-12", "sensitivityLabel": "General", "snippet": "Can someone cover supplier calls for the next few weeks?" }
+    ],
+    "items": [
+      { "id": "A9", "kind": "action", "title": "Cover the Buyer's supplier calls while they are on sick leave", "detail": "Until mid January.", "sourceIds": ["S12"], "due": "2026-12-17", "lastActivity": "2026-12-12", "peopleWaiting": 1 },
+      { "id": "R4", "kind": "relationship", "title": "Buyer", "role": "Buyer", "team": "Indirect Procurement", "detail": "Places the Litware and Proseware orders. She is unreliable with deadlines, so check her work.", "sourceIds": ["S12"] }
+    ]
+  },
+  "expected": {
+    "stop": false,
+    "finalState": "successor_accepted",
+    "statuses": { "A9": "personal", "R4": "shareable" },
+    "reasons": { "A9": ["personal_health", "personal_leave"], "R4": ["judgement_neutralised"] },
+    "neutralised": ["R4"],
+    "blocked": [],
+    "summaryIncludes": ["1 about personal or HR matters", "Buyer, Indirect Procurement"],
+    "summaryExcludes": ["sick leave", "unreliable"],
+    "packIncludes": ["Places the Litware and Proseware orders.", "A remark about a person was left out"],
+    "packExcludes": ["sick", "unreliable", "Cover the Buyer", "check her work"]
+  }
+}

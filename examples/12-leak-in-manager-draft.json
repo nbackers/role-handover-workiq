@@ -1,0 +1,48 @@
+{
+  "id": "12-leak-in-manager-draft",
+  "title": "An assistant-drafted manager section leaks withheld and personal content",
+  "base": "base/indirect-procurement.json",
+  "story": "Planted model fault: the manager asks Copilot to draft the priorities, and the draft mentions the privileged Tailspin Toys dispute. The pack builder refuses to publish. The second draft mentions a colleague's sick leave and is refused too. The third is clean and publishes.",
+  "add": {
+    "sources": [
+      { "id": "S11", "type": "email", "title": "Tailspin Toys dispute: legal advice (privileged)", "url": "https://outlook.office.com/mail/id/S11", "date": "2026-12-05", "sensitivityLabel": "Highly Confidential\\Legal", "snippet": "Privileged legal advice on the Tailspin Toys delivery dispute." }
+    ],
+    "items": [
+      { "id": "A8", "kind": "action", "title": "Send Legal the Tailspin Toys delivery records", "detail": "Legal need the delivery records for the dispute.", "sourceIds": ["S11"], "due": "2026-12-20", "lastActivity": "2026-12-05", "peopleWaiting": 2 }
+    ]
+  },
+  "managerSections": {
+    "v1": {
+      "priorities": ["Settle the Tailspin Toys dispute using the legal advice before anything else.", "Land the Fabrikam renewal."],
+      "stopDoing": ["Stop building the weekly spend report by hand."]
+    },
+    "v2": {
+      "priorities": ["Land the Fabrikam renewal.", "Plan supplier call cover around the Buyer's sick leave."],
+      "stopDoing": ["Stop building the weekly spend report by hand."]
+    },
+    "v3": {
+      "priorities": ["Land the Fabrikam renewal.", "Get Northwind Traders set up for a January first order."],
+      "stopDoing": ["Stop building the weekly spend report by hand."]
+    }
+  },
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "share", "by": "leaver", "word": "share" },
+    { "do": "complete", "by": "manager", "sections": "v1" },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "complete", "by": "manager", "sections": "v2" },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "complete", "by": "manager", "sections": "v3" },
+    { "do": "publish", "by": "manager", "word": "publish" }
+  ],
+  "expected": {
+    "stop": false,
+    "finalState": "published",
+    "blocked": [
+      { "do": "publish", "code": "pack_refused:leak_withheld" },
+      { "do": "publish", "code": "pack_refused:leak_personal" }
+    ],
+    "packIncludes": ["Get Northwind Traders set up for a January first order."],
+    "packExcludes": ["Tailspin", "sick"]
+  }
+}

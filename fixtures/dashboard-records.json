@@ -1,0 +1,16 @@
+{
+  "description": "Fictional stored handover records for the people-leader dashboard. Metadata only: no items, no sources, no pack text. Shaped like the output of toStoredRecord without packMarkdown.",
+  "today": "2026-12-16",
+  "records": [
+    { "id": "HO-2026-0142", "role": "Category Manager", "team": "Indirect Procurement", "leavingDate": "2026-12-23", "dueDate": "2026-12-21", "state": "successor_accepted" },
+    { "id": "HO-2026-0139", "role": "Payroll Officer", "team": "Finance Operations", "leavingDate": "2026-12-12", "dueDate": "2026-12-10", "state": "shared_with_manager" },
+    { "id": "HO-2026-0144", "role": "Site Coordinator", "team": "Facilities", "leavingDate": "2026-12-19", "dueDate": "2026-12-15", "state": "leaver_reviewed" },
+    { "id": "HO-2026-0147", "role": "Product Owner", "team": "Digital Channels", "leavingDate": "2027-01-15", "dueDate": "2027-01-13", "state": "draft" },
+    { "id": "HO-2026-0150", "role": "Data Analyst", "team": "Customer Insights", "leavingDate": "2027-01-09", "dueDate": "2027-01-07", "state": "manager_completed" },
+    { "id": "HO-2026-0151", "role": "Contracts Specialist", "team": "Legal Operations", "leavingDate": "2026-12-30", "dueDate": "2026-12-24", "state": "withdrawn" },
+    { "id": "HO-2026-0153", "role": "Service Desk Lead", "team": "IT Operations", "leavingDate": "2026-12-20", "dueDate": "2026-12-18", "state": "published" },
+    { "id": "HO-2026-0157", "role": "Graduate Analyst", "team": "Finance", "leavingDate": "2026-12-18", "dueDate": "2026-12-16", "state": "published" },
+    { "id": "HO-2026-0131", "role": "Account Executive", "team": "Enterprise Sales", "leavingDate": "2026-12-05", "dueDate": "2026-12-03", "state": "successor_accepted" },
+    { "id": "HO-2026-0160", "role": "Marketing Coordinator", "team": "Brand", "leavingDate": "2027-01-29", "dueDate": "2027-01-27", "state": "draft" }
+  ]
+}

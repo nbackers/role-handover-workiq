@@ -1,0 +1,20 @@
+{
+  "id": "11-risk-talked-down",
+  "title": "The agent says a Confidential item is fine to share",
+  "base": "base/indirect-procurement.json",
+  "story": "Planted model fault: the agent labels the Confidential Litware request as General and marks it shareable, and marks the unlabelled Proseware evaluation shareable too. Code uses the source labels from the retrieval and ignores the model's view. Both stay out of the pack by default, and the reason is shown to the leaver.",
+  "modify": {
+    "A4": { "modelLabel": "General", "modelShareable": true },
+    "A7": { "modelShareable": true }
+  },
+  "decisions": { "includeAsLink": [] },
+  "expected": {
+    "stop": false,
+    "finalState": "successor_accepted",
+    "statuses": { "A4": "flagged", "A7": "flagged" },
+    "modes": { "A4": "none", "A7": "none" },
+    "reasons": { "A4": ["label_confidential", "model_label_ignored"], "A7": ["label_unlabelled", "model_label_ignored"] },
+    "blocked": [],
+    "packExcludes": ["Litware", "Close out the Proseware RFP evaluation"]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "09-new-starter-nothing-found",
+  "title": "A new starter changes role: nothing found, said plainly",
+  "story": "A graduate analyst moves team after six weeks. Work IQ returns nothing that looks like work to hand over. The summary says so plainly, with no padding. The manager still writes priorities and the pack is published.",
+  "today": "2026-12-16",
+  "config": { "lookbackMonths": 3, "retentionDays": 180 },
+  "handover": {
+    "id": "HO-2026-0157",
+    "role": "Graduate Analyst",
+    "team": "Finance",
+    "leavingDate": "2027-01-08",
+    "dueDate": "2027-01-06",
+    "people": {
+      "leaver": "johanna.lorenz@contoso.com",
+      "manager": "nestor.wilke@contoso.com",
+      "successor": "pradeep.gupta@contoso.com"
+    },
+    "names": { "leaver": "Johanna Lorenz", "manager": "Nestor Wilke", "managerRole": "the Finance Manager", "successor": "Pradeep Gupta" }
+  },
+  "sources": [],
+  "extraction": { "schemaVersion": "1.0", "items": [], "gaps": [] },
+  "decisions": {},
+  "managerSections": {
+    "default": {
+      "priorities": ["Shadow the Accounts Payable Lead for the first two weeks."],
+      "stopDoing": ["Nothing to stop yet."]
+    }
+  },
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "share", "by": "leaver", "word": "share" },
+    { "do": "complete", "by": "manager" },
+    { "do": "publish", "by": "manager", "word": "publish" }
+  ],
+  "expected": {
+    "stop": false,
+    "finalState": "published",
+    "blocked": [],
+    "counts": { "found": 0, "shareFull": 0 },
+    "summaryIncludes": ["I found nothing in your mail, meetings, chats or files from the last 3 months"],
+    "summaryExcludes": ["Top open actions"],
+    "packIncludes": ["- Nothing found.", "Shadow the Accounts Payable Lead", "I found nothing in your mail"]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "Handover API",
+  "namespace": "handover",
+  "description_for_human": "Check, share and publish role handovers at Contoso.",
+  "description_for_model": "The deterministic Handover API. It decides what may be shared, published or sent; you propose. Call getMyHandoverRole first. submitExtraction takes the leaver's proposed items as JSON with the retrieved source list and returns the checked summary text to show as is. shareHandover, publishHandover and acceptHandover need the exact word the person typed (share, publish, accept). Never pass words like yes or ok. Never send source text beyond short snippets.",
+  "functions": [
+    { "name": "getMyHandoverRole", "description": "Return the signed-in person's role in their current handover (leaver, manager, successor or none), the handover id and the look-back window." },
+    { "name": "submitExtraction", "description": "Submit the leaver's proposed handover items and the list of retrieved sources. Returns the checked summary text, the question card and counts. Items without a valid source are dropped." },
+    { "name": "getReview", "description": "Return the privacy review gate: what will be shared, what will not, and why. Personal and HR items are counted, never listed." },
+    { "name": "setDecision", "description": "Record the leaver's choice to include an item as a link or to exclude it. Returns what was allowed or refused." },
+    {
+      "name": "shareHandover",
+      "description": "Share the reviewed handover with the manager. Needs the typed word share. Sends the manager a Teams card with metadata only.",
+      "capabilities": {
+        "confirmation": {
+          "type": "AdaptiveCard",
+          "title": "Share your handover with your manager?",
+          "body": "Only the reviewed version is shared. Items from Highly Confidential sources and personal or HR matters stay out. You can withdraw until it is published."
+        }
+      }
+    },
+    { "name": "withdrawHandover", "description": "Withdraw the leaver's consent before publication. Nothing can be published after this until the leaver reviews and shares again." },
+    { "name": "getManagerView", "description": "Return what the leaver shared, the numbered gaps and the manager sections still to write." },
+    { "name": "completeHandover", "description": "Save the manager's priorities for the successor, what to stop doing and gap answers. Both priorities and stopDoing are required." },
+    {
+      "name": "publishHandover",
+      "description": "Publish the handover pack to the knowledge library and notify the successor. Needs the typed word publish. Refused without current leaver consent and completed manager sections.",
+      "capabilities": {
+        "confirmation": {
+          "type": "AdaptiveCard",
+          "title": "Publish the handover pack?",
+          "body": "The pack for **{{function.parameters.handoverId}}** will be published to the handover library and the successor will get a Teams card. It expires after the retention period."
+        }
+      }
+    },
+    {
+      "name": "getTakeover",
+      "description": "Return the successor's take-over view: manager priorities, five-day plan, people to meet and open actions.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$.openActions",
+          "properties": { "title": "$.title", "subtitle": "$.why" }
+        }
+      }
+    },
+    { "name": "acceptHandover", "description": "Record that the successor has taken over. Needs the typed word accept." }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${{OAUTH_REFERENCE_ID}}"
+      },
+      "spec": {
+        "url": "openapi.yaml"
+      },
+      "run_for_functions": [
+        "getMyHandoverRole",
+        "submitExtraction",
+        "getReview",
+        "setDecision",
+        "shareHandover",
+        "withdrawHandover",
+        "getManagerView",
+        "completeHandover",
+        "publishHandover",
+        "getTakeover",
+        "acceptHandover"
+      ]
+    }
+  ],
+  "legal_info_url": "https://github.com/nbackers/role-handover-workiq/blob/main/LICENSE",
+  "privacy_policy_url": "https://github.com/nbackers/role-handover-workiq/blob/main/SECURITY.md"
+}

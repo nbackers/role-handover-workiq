@@ -1,0 +1,24 @@
+{
+  "id": "07-leaver-withdraws",
+  "title": "The leaver withdraws after sharing",
+  "base": "base/indirect-procurement.json",
+  "story": "The leaver shares, the manager completes, then the leaver changes their mind and withdraws before publication. Publishing and accepting are both refused. The stored record keeps the consent trail and no pack.",
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "share", "by": "leaver", "word": "share" },
+    { "do": "complete", "by": "manager" },
+    { "do": "withdraw", "by": "leaver" },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "accept", "by": "successor", "word": "accept" }
+  ],
+  "expected": {
+    "stop": false,
+    "finalState": "withdrawn",
+    "blocked": [
+      { "do": "publish", "code": "consent_withdrawn" },
+      { "do": "accept", "code": "consent_withdrawn" }
+    ],
+    "storedPack": false,
+    "consentWithdrawn": true
+  }
+}

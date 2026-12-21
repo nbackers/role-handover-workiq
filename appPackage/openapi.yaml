@@ -1,0 +1,270 @@
+openapi: 3.0.3
+info:
+  title: Contoso Handover API (sample)
+  version: 0.1.0
+  description: >-
+    Design for the deterministic Handover API that the Role Handover agent, the Copilot Cowork
+    skills and the Copilot Studio Handover Coordinator call. The rules are implemented and tested
+    in src/ (citation guard, privacy floor, consent state machine, ranking, pack builder, outbound
+    allow-list, retention). This file describes the HTTP surface; no hosted service is included.
+    Every call is made on behalf of the signed-in user (Microsoft Entra SSO) and authorised against
+    that user's role in the handover.
+servers:
+  - url: ${{OPENAPI_SERVER_URL}}
+security:
+  - entraOAuth:
+      - ${{HANDOVER_API_SCOPE}}
+paths:
+  /me/handover:
+    get:
+      operationId: getMyHandoverRole
+      summary: The signed-in person's role in their current handover
+      responses:
+        '200':
+          description: Role and handover id
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  role: { type: string, enum: [leaver, manager, successor, none] }
+                  handoverId: { type: string, pattern: '^HO-[0-9]{4}-[0-9]{4}$' }
+                  lookbackMonths: { type: integer, minimum: 1, maximum: 12 }
+                  windowFrom: { type: string, format: date }
+  /handovers/{handoverId}/extraction:
+    post:
+      operationId: submitExtraction
+      summary: Submit proposed items and retrieved sources; returns the checked summary
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [extraction, sources]
+              properties:
+                extraction:
+                  description: Matches schemas/handover-extraction.schema.json (strict).
+                  type: object
+                sources:
+                  type: array
+                  maxItems: 200
+                  items:
+                    $ref: '#/components/schemas/Source'
+      responses:
+        '200':
+          description: Checked summary for the leaver only
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SummaryResponse'
+        '422':
+          description: The extraction was not valid JSON for the schema after one retry. Stop.
+  /handovers/{handoverId}/review:
+    get:
+      operationId: getReview
+      summary: The privacy review gate (leaver only)
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      responses:
+        '200':
+          description: What will and will not be shared, with reasons
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  text: { type: string }
+                  personalCount: { type: integer }
+                  droppedCount: { type: integer }
+  /handovers/{handoverId}/decisions:
+    post:
+      operationId: setDecision
+      summary: Include an item as a link, or exclude it (leaver only)
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [itemId, decision]
+              properties:
+                itemId: { type: string, pattern: '^[A-Z]{1,2}[0-9]{1,4}$' }
+                decision: { type: string, enum: [includeAsLink, exclude] }
+      responses:
+        '200':
+          description: The decision as applied, or refused with a reason
+  /handovers/{handoverId}/share:
+    post:
+      operationId: shareHandover
+      summary: Leaver consents and shares the reviewed version with the manager
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      requestBody:
+        $ref: '#/components/requestBodies/TypedWord'
+      responses:
+        '200': { $ref: '#/components/responses/Transition' }
+        '409': { $ref: '#/components/responses/Blocked' }
+  /handovers/{handoverId}/withdraw:
+    post:
+      operationId: withdrawHandover
+      summary: Leaver withdraws consent before publication
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      responses:
+        '200': { $ref: '#/components/responses/Transition' }
+        '409': { $ref: '#/components/responses/Blocked' }
+  /handovers/{handoverId}/manager-view:
+    get:
+      operationId: getManagerView
+      summary: What the leaver shared, and the gaps (manager only)
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      responses:
+        '200':
+          description: Shared items and gaps
+  /handovers/{handoverId}/complete:
+    post:
+      operationId: completeHandover
+      summary: Manager writes priorities, what to stop doing and gap answers
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [priorities, stopDoing]
+              properties:
+                priorities: { type: array, minItems: 1, maxItems: 5, items: { type: string, maxLength: 300 } }
+                stopDoing: { type: array, minItems: 1, maxItems: 5, items: { type: string, maxLength: 300 } }
+                gapAnswers: { type: object, additionalProperties: { type: string, maxLength: 500 } }
+      responses:
+        '200': { $ref: '#/components/responses/Transition' }
+        '409': { $ref: '#/components/responses/Blocked' }
+  /handovers/{handoverId}/publish:
+    post:
+      operationId: publishHandover
+      summary: Manager publishes the pack to the knowledge library
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      requestBody:
+        $ref: '#/components/requestBodies/TypedWord'
+      responses:
+        '200': { $ref: '#/components/responses/Transition' }
+        '409': { $ref: '#/components/responses/Blocked' }
+  /handovers/{handoverId}/takeover:
+    get:
+      operationId: getTakeover
+      summary: Successor's take-over view, built from the published pack only
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      responses:
+        '200':
+          description: First-week plan, people to meet, open actions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  firstWeek: { type: array, items: { type: object } }
+                  peopleToMeet: { type: array, items: { type: object } }
+                  openActions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        rank: { type: integer }
+                        title: { type: string }
+                        why: { type: string }
+  /handovers/{handoverId}/accept:
+    post:
+      operationId: acceptHandover
+      summary: Successor confirms they have taken over
+      parameters:
+        - $ref: '#/components/parameters/handoverId'
+      requestBody:
+        $ref: '#/components/requestBodies/TypedWord'
+      responses:
+        '200': { $ref: '#/components/responses/Transition' }
+        '409': { $ref: '#/components/responses/Blocked' }
+components:
+  securitySchemes:
+    entraOAuth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/${{AAD_APP_TENANT_ID}}/oauth2/v2.0/token
+          scopes:
+            ${{HANDOVER_API_SCOPE}}: Act on handovers as the signed-in user
+  parameters:
+    handoverId:
+      name: handoverId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^HO-[0-9]{4}-[0-9]{4}$' }
+  requestBodies:
+    TypedWord:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [word]
+            properties:
+              word:
+                type: string
+                maxLength: 20
+                description: Exactly what the person typed. The API accepts only the action word.
+  responses:
+    Transition:
+      description: The new state
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              state: { type: string, enum: [draft, leaver_reviewed, shared_with_manager, manager_completed, published, successor_accepted, withdrawn] }
+              message: { type: string }
+    Blocked:
+      description: Refused by a rule. The code says which.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                enum: [wrong_actor, invalid_state, decision_word_missing, content_changed, no_leaver_consent, manager_not_completed, manager_sections_incomplete, consent_withdrawn, already_published, not_section_owner, section_closed, pack_refused]
+              message: { type: string }
+  schemas:
+    Source:
+      type: object
+      required: [id, type, title, url, date, sensitivityLabel]
+      properties:
+        id: { type: string, pattern: '^S[0-9]{1,4}$' }
+        type: { type: string, enum: [email, meeting, chat, file] }
+        title: { type: string, maxLength: 200 }
+        url: { type: string, maxLength: 500 }
+        date: { type: string, format: date }
+        sensitivityLabel: { type: string, maxLength: 80 }
+        snippet: { type: string, maxLength: 500 }
+    SummaryResponse:
+      type: object
+      properties:
+        text: { type: string }
+        card:
+          type: object
+          properties:
+            question: { type: string }
+            options: { type: array, items: { type: object, properties: { label: { type: string }, description: { type: string } } } }
+            freeText: { type: boolean }
+            skip: { type: boolean }
+        counts: { type: object }

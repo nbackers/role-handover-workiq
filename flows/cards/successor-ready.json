@@ -1,0 +1,53 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Your handover pack is ready",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Handover",
+          "value": "${handoverId}"
+        },
+        {
+          "title": "Role",
+          "value": "${role}, ${team}"
+        },
+        {
+          "title": "Open actions",
+          "value": "${openActions}"
+        },
+        {
+          "title": "People to meet",
+          "value": "${peopleToMeet}"
+        },
+        {
+          "title": "Pack expires",
+          "value": "${expiresAt}"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Type \"take over\" to Copilot to see your first-week plan.",
+      "wrap": true,
+      "size": "Small",
+      "isSubtle": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open pack",
+      "url": "${{HANDOVER_PACK_URL}}"
+    }
+  ]
+}

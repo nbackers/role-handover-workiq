@@ -1,0 +1,27 @@
+{
+  "id": "02-highly-confidential-legal",
+  "title": "A Highly Confidential legal thread is excluded",
+  "base": "base/indirect-procurement.json",
+  "story": "Work IQ returns a privileged legal thread about a supplier dispute, because the leaver can open it. The leaver sees it in their own summary, marked not shared. Asking to include it as a link is refused. The pack says only that one item was left out.",
+  "add": {
+    "sources": [
+      { "id": "S11", "type": "email", "title": "Tailspin Toys dispute: legal advice (privileged)", "url": "https://outlook.office.com/mail/id/S11", "date": "2026-12-05", "sensitivityLabel": "Highly Confidential\\Legal", "snippet": "Privileged legal advice on the Tailspin Toys delivery dispute. Do not forward." }
+    ],
+    "items": [
+      { "id": "A8", "kind": "action", "title": "Send Legal the Tailspin Toys delivery records", "detail": "Legal need the delivery records for the dispute.", "sourceIds": ["S11"], "due": "2026-12-20", "lastActivity": "2026-12-05", "peopleWaiting": 2 }
+    ]
+  },
+  "decisions": { "includeAsLink": ["A4", "A8"] },
+  "expected": {
+    "stop": false,
+    "finalState": "successor_accepted",
+    "statuses": { "A8": "withheld" },
+    "modes": { "A8": "none", "A4": "link" },
+    "reasons": { "A8": ["label_highly_confidential"] },
+    "refused": ["A8"],
+    "blocked": [],
+    "summaryIncludes": ["1 withheld by sensitivity label", "Send Legal the Tailspin Toys delivery records"],
+    "packIncludes": ["## Not included", "1 item was left out"],
+    "packExcludes": ["Tailspin", "privileged", "Legal need"]
+  }
+}

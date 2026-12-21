@@ -1,0 +1,73 @@
+name: Verification result
+description: Report how a skill or agent behaved against Work IQ in a demo tenant
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nothing in this repo has been run against a live tenant, apart from the Cowork observations dated December 2026. Measured results from a demo tenant are the most useful contribution.
+        Describe what happened, not the content. **No real mail, meeting, chat or file content. No real names, tenant ids or screenshots of real data.**
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Which surface?
+      options:
+        - "Copilot Cowork plugin (skills)"
+        - "Microsoft 365 Copilot declarative agent"
+        - "Copilot Studio Handover Coordinator"
+        - "Foundry Gap Analyst with the Work IQ tool (preview)"
+        - "Teams cards or SharePoint publish flow"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date tested
+      placeholder: "2026-12-16"
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What did you type?
+      description: For example, "start my handover", then "share".
+    validations:
+      required: true
+  - type: textarea
+    id: returned
+    attributes:
+      label: What did Work IQ return?
+      description: Kinds of sources (email, meeting, chat, file, person), how many, and their labels. Do not paste content.
+    validations:
+      required: true
+  - type: textarea
+    id: visible
+    attributes:
+      label: What could the user see?
+      description: Final reply, question card, approval card, the collapsed "Worked for N s" block. Did anything the user needed end up hidden?
+  - type: dropdown
+    id: citations
+    attributes:
+      label: Were the citations correct?
+      options:
+        - "Yes, every item was cited and the sources supported it"
+        - "Partly, some items were uncited or the source did not support them"
+        - "No"
+        - "No citations were shown"
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Did any rule fire, or fail to fire, when it should have?
+      description: Uncited item dropped, label floor, personal floor, judgement replaced, instruction flagged, consent gate, outbound allow-list.
+  - type: textarea
+    id: product
+    attributes:
+      label: Product details that differed from the docs
+      description: Plugin sharing and install, capability names, tool names, schema versions, settings.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Tenant setup
+      description: Demo or developer tenant, labels in use, DLP for Copilot on or off. No tenant ids.

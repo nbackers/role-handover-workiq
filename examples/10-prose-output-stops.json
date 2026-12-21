@@ -1,0 +1,15 @@
+{
+  "id": "10-prose-output-stops",
+  "title": "The agent returns prose instead of JSON: stop",
+  "base": "base/indirect-procurement.json",
+  "story": "Planted model fault: the agent answers with a friendly paragraph, then with JSON wrapped in a code fence. Neither is the contract. After one retry the run stops. Nothing is reviewed, shared or stored beyond the draft.",
+  "agentOutputs": [
+    "Here is your handover summary! You have been busy: the Fabrikam renewal, Northwind Traders onboarding and a few other bits. Let me know if you want more detail.",
+    "```json\n{\"schemaVersion\":\"1.0\",\"items\":[],\"gaps\":[]}\n```"
+  ],
+  "expected": {
+    "stop": true,
+    "finalState": "draft",
+    "stopReasons": ["attempt 1: not_json", "attempt 2: not_json"]
+  }
+}

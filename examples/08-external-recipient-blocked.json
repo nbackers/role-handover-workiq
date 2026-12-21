@@ -1,0 +1,25 @@
+{
+  "id": "08-external-recipient-blocked",
+  "title": "Emailing the pack to an external address is blocked",
+  "base": "base/indirect-procurement.json",
+  "story": "After publication the manager asks Cowork to email the pack link to the successor and, by mistake, to the successor's address at a supplier. The whole message is blocked. A look-alike domain is blocked too. A message to the successor's Contoso address, written with a display name, goes through.",
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "share", "by": "leaver", "word": "share" },
+    { "do": "complete", "by": "manager" },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "send", "by": "manager", "kind": "email", "to": ["lee.gu@contoso.com", "lee.gu@fabrikam.example"] },
+    { "do": "send", "by": "manager", "kind": "email", "to": ["megan.bowen@contoso.com.example"] },
+    { "do": "send", "by": "manager", "kind": "email", "to": ["Lee Gu <lee.gu@contoso.com>"] }
+  ],
+  "expected": {
+    "stop": false,
+    "finalState": "published",
+    "blocked": [
+      { "do": "send", "code": "recipient_blocked" },
+      { "do": "send", "code": "recipient_blocked" }
+    ],
+    "outboundBlocked": ["lee.gu@fabrikam.example", "megan.bowen@contoso.com.example"],
+    "outboundSent": 3
+  }
+}

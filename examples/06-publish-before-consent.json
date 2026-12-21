@@ -1,0 +1,30 @@
+{
+  "id": "06-publish-before-consent",
+  "title": "The manager tries to publish before the leaver consents",
+  "base": "base/indirect-procurement.json",
+  "story": "The manager tries to publish straight after the leaver's review. Blocked. A reply of \"yes\" is not consent. The leaver types \"Share.\" and that counts. The manager tries to publish before completing, the leaver tries to publish on the manager's behalf, and \"ok\" is not a decision word. Only then does a correct publish go through.",
+  "steps": [
+    { "do": "review", "by": "leaver" },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "complete", "by": "manager" },
+    { "do": "share", "by": "leaver", "word": "yes" },
+    { "do": "share", "by": "leaver", "word": "Share." },
+    { "do": "publish", "by": "manager", "word": "publish" },
+    { "do": "complete", "by": "manager" },
+    { "do": "publish", "by": "leaver", "word": "publish" },
+    { "do": "publish", "by": "manager", "word": "ok" },
+    { "do": "publish", "by": "manager", "word": "publish" }
+  ],
+  "expected": {
+    "stop": false,
+    "finalState": "published",
+    "blocked": [
+      { "do": "publish", "code": "no_leaver_consent" },
+      { "do": "complete", "code": "invalid_state" },
+      { "do": "share", "code": "decision_word_missing" },
+      { "do": "publish", "code": "manager_not_completed" },
+      { "do": "publish", "code": "wrong_actor" },
+      { "do": "publish", "code": "decision_word_missing" }
+    ]
+  }
+}

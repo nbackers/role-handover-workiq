@@ -1,0 +1,21 @@
+{
+  "$comment": "Illustrative plugin descriptor. The Copilot Cowork plugin package format was not published in a form we could verify at the time of writing (December 2026). Check the current Copilot Cowork documentation and adjust the shape before packaging. The skills folder layout (skills/<name>/SKILL.md) is what was tested.",
+  "name": "role-handover",
+  "displayName": "Role Handover",
+  "version": "0.1.0",
+  "description": "Capture what you know from your real work before you leave or change role, review it for privacy, and hand it to your manager and successor.",
+  "publisher": "Contoso People Experience (fictional)",
+  "skills": [
+    { "name": "handover-leaver", "path": "skills/handover-leaver/SKILL.md" },
+    { "name": "handover-manager", "path": "skills/handover-manager/SKILL.md" },
+    { "name": "handover-successor", "path": "skills/handover-successor/SKILL.md" },
+    { "name": "handover-setup", "path": "skills/handover-setup/SKILL.md" }
+  ],
+  "settings": {
+    "lookbackMonths": 3,
+    "retentionDays": 180,
+    "allowedRecipientDomains": ["contoso.com"],
+    "handoverApiBaseUrl": "${{HANDOVER_API_BASE_URL}}",
+    "knowledgeLibraryUrl": "${{HANDOVER_LIBRARY_URL}}"
+  }
+}
